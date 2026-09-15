@@ -1,0 +1,44 @@
+{
+  "readmeUrl": "https://raw.githubusercontent.com/saksham375/saksham375/main/README.md",
+  "title": "Saksham Goswami | Home",
+  "name": "Saksham Goswami",
+  "description": "Yoo! Welcome to my Terminal based home page!",
+  "ascii": "saksham",
+  "social": {
+    "github": "saksham375",
+    "linkedin": "sakshamgoswami"
+  },
+  "email": "sakshamg23@proton.me",
+  "ps1_hostname": "saksham.is-a.dev",
+  "ps1_username": "okyakusan",
+  "ps1_username_kanji": "お客さん",
+  "repo": "https://github.com/saksham375/saksham375.github.io",
+  "homepage": "https://saksham375.github.io",
+  "resume_url": "https://saksham375.github.io/resume.pdf",
+  "colors": {
+    "light": {
+      "background": "#f9fbfd",
+      "foreground": "#282A36",
+      "yellow": "#F4B400",
+      "green": "#0F9D58",
+      "gray": "#8963c4",
+      "blue": "#4C8BF5",
+      "red": "#EA4335",
+      "cardBg": "#FFFFFF",
+      "cardBorder": "#edf2f9",
+      "topic": "#8963c480"
+    },
+    "dark": {
+      "background": "#282A36",
+      "foreground": "#F8F8F2",
+      "yellow": "#F1FA8C",
+      "green": "#50FA7B",
+      "gray": "#BD93F9",
+      "blue": "#8BE9FD",
+      "red": "#FF5555",
+      "cardBg": "#21222c",
+      "cardBorder": "#21222c",
+      "topic": "#BD93F980"
+    }
+  }
+}
