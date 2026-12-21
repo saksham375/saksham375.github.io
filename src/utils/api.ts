@@ -48,7 +48,7 @@ export const getQuote = async () => {
  * @returns {boolean} false if light theme, true by default.
  */
 export const defaultTheme = () => {
-  const id = 'proxzimaDarkMode';
+  const id = 'sakshamDarkMode';
   if (typeof window !== 'undefined' && window.localStorage) {
     const storedPrefs = window.localStorage.getItem(id);
     if (storedPrefs === 'light') {

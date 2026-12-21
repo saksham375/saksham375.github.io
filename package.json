@@ -11,17 +11,14 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
     "lint": "next lint",
-    "export": "next export",
-    "deploy": "rimraf node_modules/.cache && rimraf .next && rimraf out && next build && next export && echo '' > out/.nojekyll && git add out/ && git commit -m \"🚀 Deploy Webpage to gh-pages\" && git subtree push --prefix out origin gh-pages",
     "prepare": "husky install"
   },
   "dependencies": {
-    "next": "14.2.35",
     "axios": "^0.30.2",
-    "react": "17.0.2",
-    "react-dom": "17.0.2",
+    "next": "14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-github-calendar": "^3.3.1",
     "react-markdown": "^8.0.3",
     "react-syntax-highlighter": "^15.5.0",
@@ -29,8 +26,8 @@
     "remark-gfm": "^3.0.1"
   },
   "devDependencies": {
-    "@types/node": "17.0.32",
-    "@types/react": "18.0.9",
+    "@types/node": "^18.19.130",
+    "@types/react": "^18.3.31",
     "@types/react-dom": "18.0.3",
     "@typescript-eslint/eslint-plugin": "^5.23.0",
     "@typescript-eslint/parser": "^5.23.0",

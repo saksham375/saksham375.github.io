@@ -1,141 +1,58 @@
-# [💻 LiveTerm - build terminal styled websites in minutes!](https://proxzima.dev)
+# Saksham Goswami — Terminal Portfolio
 
-Highly customizable, easy-to-use, and minimal terminal styled website template, powered by Next.js.
+My personal portfolio styled as an interactive terminal, live at **[saksham375.github.io](https://saksham375.github.io)**.
 
-Building a simple website with LiveTerm only takes **minutes**, and you only need to work with **one** file: `config.json`. After you cloned this repository, simply run `yarn install && yarn dev` and start editing `config.json` to build your website!
+Built on top of [LiveTerm](https://github.com/PROxZIMA/proxzima.github.io) by [PROxZIMA](https://proxzima.dev) and customized with my own profile, commands, and content (MIT licensed — original license retained).
 
-LiveTerm can be used to build a variety of websites:
+## Features
 
-- [Personal website](https://proxzima.dev)
-- [Project page](https://github.com/PROxZIMA/proxzima.github.io)
-- or maybe just a cool browser music player...be creative!
+- **Interactive terminal UI** — type `help` to see every command, with tab completion and command history
+- **`sumfetch`** — quick profile card with links to my resume, email, GitHub, and LinkedIn
+- **`projects`** — live cards for my public GitHub repositories (via the GitHub API)
+- **`about`** — renders my GitHub profile README inline (with GitHub contribution calendar)
+- **Resume** — `resume` opens `public/resume.pdf` at [saksham375.github.io/resume.pdf](https://saksham375.github.io/resume.pdf)
+- **Extras** — `banner`, `weather <city>`, `quote`, `theme [name]` (8 themes in `themes.json`), `history`, and standard shell-style commands
+- **Responsive** — works on desktop and mobile with light/dark themes
 
-## 📸 Showcase
+## Tech Stack
 
-<p align="center">
-<img src="./demo/proxzima.png" width="800"><br>
-<strong>My Personal Website</strong>
-</p>
+- **Framework:** Next.js 14 (Pages Router), React 18, TypeScript
+- **Styling:** Tailwind CSS 3
+- **Content:** `react-markdown`, `remark-gfm`, `rehype-raw`, `react-syntax-highlighter`, `react-github-calendar`, `axios`
 
-<p align="center">
-<img src="./demo/demo.gif" width="400"><br>
-<strong>LiveTerm with different themes</strong>
-</p>
+## Getting Started
 
-## 🚀 Ship your LiveTerm site in less than 5 minutes
-
-LiveTerm requires the `yarn` package manager. You can install `yarn` [here](https://classic.yarnpkg.com/lang/en/docs/install/).
-
-Simply run the following command in your terminal:
+Requires Node.js 20+.
 
 ```bash
-$ sh -c "$(curl -fsSL https://raw.githubusercontent.com/PROxZIMA/proxzima.github.io/refs/heads/master/install/install.sh)"
+npm install
+npm run dev
 ```
 
-This will install LiveTerm to the current directory. You can start building your website with:
+Open [http://localhost:3000](http://localhost:3000).
 
 ```bash
-$ cd LiveTerm && yarn dev
+npm run build   # static export -> ./out
+npm run lint
 ```
 
-Start editing `config.json` and try saving and see the updated changes!
+`next.config.js` uses `output: 'export'`, so `npm run build` generates a fully static site in `out/` that can be hosted on GitHub Pages or any static host. `out/` is gitignored.
 
-Alternatively, you can clone this repository to a location of your choosing
+## Customization
 
-```bash
-$ git clone https://github.com/PROxZIMA/proxzima.github.io.git LiveTerm && cd LiveTerm
-```
+- **`config.json`** — profile, social links, email, resume URL, homepage, ASCII banner, terminal prompt, and light/dark color palette
+- **`themes.json`** — color themes available through the `theme` command
+- **`public/resume.pdf`** — the file served at `/resume.pdf`
+- **`src/utils/bin/`** — terminal commands (`commands.tsx`, `api_commands.tsx`, `sumfetch.tsx`, `themeToggle.ts`)
+- **`src/components/`** — terminal shell, input, history, repo cards, banners
 
-Then install dependencies and start developing there:
+## Deployment
 
-```bash
-$ yarn install && yarn dev
-```
+Pushing to `main` triggers the GitHub Actions workflow in `.github/workflows/deploy.yml`, which builds the static export and publishes `out/` to GitHub Pages. To enable it on a fork, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
-## 📄 Configuration
+## Credits & License
 
-### Basic Configuration
+- Template: [LiveTerm](https://github.com/PROxZIMA/proxzima.github.io) © 2022 PROxZIMA
+- Customizations: © 2026 Saksham Goswami
 
-90% of LiveTerm's configurations are done through the `config.json` file.
-
-```javascript
-{
-  "readmeUrl": // create a Github README and link it here!
-  "title": // title of the website
-  "name": // your name, included in 'about' command
-  "ascii": // ascii art to display
-  "social": {
-    "github": // your handle
-    "linkedin": // your handle
-  },
-  "email": // your email
-  "ps1_hostname": "liveterm" // hostname in prompt
-  "ps1_username": "visitor", // username in prompt
-  "resume_url": "../resume.pdf", // path to your resume
-  "colors": {
-    "light": {
-      ...
-    },
-    "dark": {
-      ... // you can use existing templates in themes.json or use your own!
-    }
-  }
-}
-```
-
-Feel free to change it as you see fit!
-
-### Themes
-
-You can find several pre-configured themes in `themes.json`, and you can replace the colors in `config.json` with the theme color you like! The themes are based on the themes on [this website](https://glitchbone.github.io/vscode-base16-term/#/).
-
-For a better preview of the themes, checkout the images in the `demo` folder.
-
-<p align="center">
-<img src="./demo/themes.png" width="400"><br>
-<strong>LiveTerm with different themes</strong>
-</p>
-
-### Favicons
-
-Favicons are located in `public/`, along with the other files you may want to upload to your website. I used this [website](https://www.favicon-generator.org/) to generate favicons.
-
-### Banner
-
-You may also want to change the output of the `banner` command. To do that, simply paste your generated banner in `src/utils/bin/commands.ts`. I used this [website](https://manytools.org/hacker-tools/ascii-banner/) to generate my banner.
-
-### Advanced Configuration
-
-If you want to further customize your page, feel free to change the source code to your liking!
-
-## 🌐 Deploy on Github Pages
-
-1. Create repository.
-2. Link it to your github account.
-3. Publish your master branch.
-
-```bash
-$ npm run deploy
-```
-
-### Custom domain setting
-
-You can add on to the deploy command to create the CNAME file for you. GitHub detects this file and automatically updates the custom domain setting. Edit the package.json deploy script and replace example.com with your custom domain. (Thank you to @jabacchetta)
-
-```bash
-rm -rf node_modules/.cache
-&& rm -rf .next
-&& rimraf out
-&& next build
-&& next export
-&& touch out/.nojekyll
-&& touch out/CNAME
-&& echo "example.com" >> out/CNAME
-&& git add out/
-&& git commit -m "🚀 Deploy Webpage to gh-pages"
-&& git push origin `git subtree split --prefix out master`:gh-pages --force
-```
-
-## 🙌 Credit
-
-Based on Cveinnt's awesome [LiveTerm](https://github.com/Cveinnt/LiveTerm).
+Licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.

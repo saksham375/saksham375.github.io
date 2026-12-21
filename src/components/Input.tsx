@@ -1,7 +1,7 @@
 import React from 'react';
 import { commandExists } from '../utils/commandExists';
 import { shell } from '../utils/shell';
-import { handleTabCompletion } from '../utils/tabCompletion';
+import { getSuggestion, handleTabCompletion } from '../utils/tabCompletion';
 import { Ps1 } from './Ps1';
 
 export const Input = ({
@@ -78,28 +78,44 @@ export const Input = ({
     setCommand(value);
   };
 
+  const suggestion = getSuggestion(command);
+
   return (
     <div className="flex flex-row space-x-2">
       <label htmlFor="prompt" className="flex-shrink">
         <Ps1 />
       </label>
 
-      <input
-        ref={inputRef}
-        id="prompt"
-        type="text"
-        className={`bg-transparent focus:outline-none flex-grow ${
-          commandExists(command) || command === ''
-            ? 'text-light-green dark:text-dark-green'
-            : 'text-light-red dark:text-dark-red'
-        }`}
-        value={command}
-        onChange={onChange}
-        autoFocus
-        onKeyDown={onSubmit}
-        autoComplete="off"
-        spellCheck="false"
-      />
+      <div className="relative flex-grow">
+        <input
+          ref={inputRef}
+          id="prompt"
+          type="text"
+          className={`relative z-10 bg-transparent focus:outline-none w-full p-0 ${
+            commandExists(command) || command === ''
+              ? 'text-light-green dark:text-dark-green'
+              : 'text-light-red dark:text-dark-red'
+          }`}
+          value={command}
+          onChange={onChange}
+          autoFocus
+          onKeyDown={onSubmit}
+          autoComplete="off"
+          spellCheck="false"
+        />
+
+        {suggestion && (
+          <span
+            aria-hidden="true"
+            className="absolute left-0 top-0 whitespace-pre pointer-events-none select-none"
+          >
+            <span className="opacity-0">{command}</span>
+            <span className="text-light-gray dark:text-dark-gray opacity-40">
+              {suggestion}
+            </span>
+          </span>
+        )}
+      </div>
     </div>
   );
 };

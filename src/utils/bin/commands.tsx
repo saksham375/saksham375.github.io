@@ -114,5 +114,5 @@ export const history = async (args: string[]): Promise<string> => {
 
 // Banner
 export const banner = (args?: string[]): JSX.Element => {
-  return <Banner />;
+  return <Banner artOnly />;
 };

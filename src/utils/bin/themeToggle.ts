@@ -11,7 +11,7 @@ const toggle = async (args: string[]): Promise<string> => {
 
   window.document.documentElement.classList.toggle('dark', newTheme === 'dark');
 
-  localStorage.setItem('proxzimaDarkMode', newTheme);
+  localStorage.setItem('sakshamDarkMode', newTheme);
 
   return `Switched to ${newTheme} theme...`;
 };

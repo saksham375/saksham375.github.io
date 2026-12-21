@@ -3,28 +3,28 @@ import config from '../../config.json';
 import packageJson from '../../package.json';
 import style from '../styles/Banner.module.css';
 
-const Banner = () => {
+const Banner = ({ artOnly = false }: { artOnly?: boolean }) => {
   const [isAnimated1, setIsAnimated1] = useState(true);
   const [isAnimated2, setIsAnimated2] = useState(false);
   const [isAnimated3, setIsAnimated3] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setIsAnimated2(!isAnimated2);
+      setIsAnimated2(!isAnimated2); // Set
       setTimeout(() => {
         setIsAnimated1(!isAnimated1);
-      }, 2000);
+      }, 2000); // Remove (2000 + 2000 = 4 sec animation)
       setTimeout(() => {
-        setIsAnimated3(!isAnimated3);
+        setIsAnimated3(!isAnimated3); // Set
         setTimeout(() => {
           setIsAnimated2(!isAnimated2);
-        }, 2000);
+        }, 2000); // Remove
         setTimeout(() => {
-          setIsAnimated1(!isAnimated1);
-        }, 2000);
-        setTimeout(() => {
-          setIsAnimated3(!isAnimated3);
-        }, 2000);
+          setIsAnimated1(!isAnimated1); // Set
+          setTimeout(() => {
+            setIsAnimated3(!isAnimated3);
+          }, 2000); // Remove
+        }, 1000);
       }, 2000);
     }, 2000);
 
@@ -55,17 +55,19 @@ const Banner = () => {
 ███████╗███████║█████╔╝ ███████╗███████║███████║██╔████╔██║
 ╚════██║██╔══██║██╔═██╗ ╚════██║██╔══██║██╔══██║██║╚██╔╝██║
 ███████║██║  ██║██║  ██╗███████║██║  ██║██║  ██║██║ ╚═╝ ██║
-╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝ v${packageJson.version}`}
+╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝ v${packageJson.version}`}
         </span>
         <br />
         <span className={tailwindClassWeb}>Full-Stack </span>
         <br />
         <span className={tailwindClassDeveloper}>Developer</span>
       </h1>
-      <p className="my-5 md:my-10 text-neutral w-[60ch]">
-        {`Yoo, I'm Saksham Goswami. A developer who enjoys building for the web and figuring things out one project at a time. This site is my playground — explore my GitHub, check out what I've built, or just type random commands and see what happens.`}
-      </p>
-      <p>
+      {!artOnly && (
+        <>
+          <p className="my-5 md:my-10 text-neutral w-[60ch]">
+            {`Yoo, I'm Saksham Goswami. A developer who enjoys building for the web and figuring things out one project at a time. This site is my playground - explore my GitHub, check out what I've built, or just type a command and see what happens.`}
+          </p>
+          <p>
         {`Type 'help' to see the list of available commands.\nType 'about' to see my GitHub Readme.\nType 'sumfetch' to display summary.\nType 'repo' or click `}
         <u>
           <a
@@ -78,7 +80,9 @@ const Banner = () => {
           </a>
         </u>
         {` for the Github repository.`}
-      </p>
+          </p>
+        </>
+      )}
     </>
   );
 };
