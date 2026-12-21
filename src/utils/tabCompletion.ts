@@ -1,9 +1,10 @@
 import * as bin from './bin';
+import { SHELL_COMMANDS } from './builtinCommands';
 
 const getMatches = (command: string): string[] => {
   const input = command.trimStart().toLowerCase();
   if (!input || input.includes(' ')) return [];
-  return Object.keys(bin)
+  return [...Object.keys(bin), ...SHELL_COMMANDS]
     .filter((entry) => entry.startsWith(input) && entry !== input)
     .sort();
 };

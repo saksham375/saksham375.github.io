@@ -2,11 +2,12 @@
 
 import config from '../../../config.json';
 import Banner from '../../components/Banner';
+import { SHELL_COMMANDS } from '../builtinCommands';
 import * as bin from './index';
 
 // Help: Lists all commands
 export const help = async (args: string[]): Promise<string> => {
-  const commands = Object.keys(bin).sort();
+  const commands = [...Object.keys(bin), ...SHELL_COMMANDS].sort();
   let c = '';
   for (let i = 1; i <= commands.length; i++) {
     if (i % 7 === 0) {
@@ -62,6 +63,16 @@ export const echo = async (args: string[]): Promise<string> => {
 export const whoami = async (args: string[]): Promise<string> => {
   return `${config.ps1_username}`;
 };
+
+// Greetings
+const greet = (): string =>
+  `Hello! Welcome to my terminal. Type 'help' to see all commands, or 'sumfetch' for a quick intro.`;
+
+export const hi = async (args: string[]): Promise<string> => greet();
+
+export const hii = async (args: string[]): Promise<string> => greet();
+
+export const hey = async (args: string[]): Promise<string> => greet();
 
 export const ls = async (args: string[]): Promise<string> => {
   return `a

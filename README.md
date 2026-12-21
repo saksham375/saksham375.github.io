@@ -11,7 +11,7 @@ Built on top of [LiveTerm](https://github.com/PROxZIMA/proxzima.github.io) by [P
 - **`projects`** — live cards for my public GitHub repositories (via the GitHub API)
 - **`about`** — renders my GitHub profile README inline (with GitHub contribution calendar)
 - **Resume** — `resume` opens `public/resume.pdf` at [saksham375.github.io/resume.pdf](https://saksham375.github.io/resume.pdf)
-- **Extras** — `banner`, `weather <city>`, `quote`, `theme [name]` (8 themes in `themes.json`), `history`, and standard shell-style commands
+- **Extras** — `banner`, `weather <city>`, `quote`, `theme [name]` (8 themes in `themes.json`), `history`, greeting commands (`hi`, `hii`, `hey`), and standard shell-style commands
 - **Responsive** — works on desktop and mobile with light/dark themes
 
 ## Tech Stack
