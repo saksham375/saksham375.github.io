@@ -36,6 +36,8 @@ npm run build   # static export -> ./out
 npm run lint
 ```
 
+> **Dependency note:** `.npmrc` sets `legacy-peer-deps=true` because `react-github-calendar@3.3.1` declares React 17 peer dependencies while the site runs on React 18. `npm install` / `npm ci` pick this up automatically; the production build works with it.
+
 `next.config.js` uses `output: 'export'`, so `npm run build` generates a fully static site in `out/` that can be hosted on GitHub Pages or any static host. `out/` is gitignored.
 
 ## Customization
