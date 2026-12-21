@@ -58,7 +58,7 @@ const Banner = ({ artOnly = false }: { artOnly?: boolean }) => {
 ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝ v${packageJson.version}`}
         </span>
         <br />
-        <span className={tailwindClassWeb}>Full-Stack </span>
+        <span className={tailwindClassWeb}>AI/ML </span>
         <br />
         <span className={tailwindClassDeveloper}>Developer</span>
       </h1>
